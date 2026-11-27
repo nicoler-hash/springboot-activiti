@@ -1,0 +1,40 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: TaskFlow API
+  datasource:
+    url: jdbc:mysql://localhost:3306/taskflowdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: campus2023
+    password: NuevaContraseñaSegura123!
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+taskflow:
+  environment: Desarrollo Local (MySQL)
+  max-tasks: 100
+  stats:
+    enabled: true
+  security:
+    jwt:
+      secret: ClaveSecretaSuperSeguraParaTaskFlowApi2026!
+      expiration-ms: 28800000 # 8 horas
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  packages-to-scan: com.taskflow.api.controllers
